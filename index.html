@@ -434,6 +434,12 @@
       .card { border: none; box-shadow: none; padding: 0; }
       .table-wrap { border: 1px solid #94a3b8; overflow: visible; }
     }
+  
+    @media (max-width: 640px) {
+      .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+      .brand { width: 100%; }
+      .top-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 6px; }
+    }
   </style>
 </head>
 <body>
@@ -1712,35 +1718,7 @@
         if (forceOverwrite || remoteTs > localTs || (!localHasActivity && isInitial)) {
           state = normalizeStateObj(remoteData);
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-          const cloudUrlInput = document.getElementById("cloudUrlInput");
-    if (cloudUrlInput) cloudUrlInput.value = getCloudUrl();
-    const btnCloudSync = document.getElementById("btnCloudSync");
-    if (btnCloudSync) btnCloudSync.addEventListener("click", () => { pullFromCloud(false, true, true); });
-    const btnSaveCloudUrl = document.getElementById("btnSaveCloudUrl");
-    if (btnSaveCloudUrl) btnSaveCloudUrl.addEventListener("click", async () => {
-      const val = (cloudUrlInput ? cloudUrlInput.value.trim() : "").replace(/\/+$/, "");
-      if (!val || !val.startsWith("https://")) { showToast("أدخل رابط Firebase صحيح يبدأ بـ https://"); return; }
-      try { localStorage.setItem(CLOUD_URL_KEY, val); } catch (e) {}
-      await pullFromCloud(true, false, true);
-    });
-    const btnForcePullCloud = document.getElementById("btnForcePullCloud");
-    if (btnForcePullCloud) btnForcePullCloud.addEventListener("click", () => { pullFromCloud(false, true, true); });
-    const btnForcePushCloud = document.getElementById("btnForcePushCloud");
-    if (btnForcePushCloud) btnForcePushCloud.addEventListener("click", () => {
-      state._updatedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      pushToCloud(true);
-    });
-    window.addEventListener("online", () => { pullFromCloud(false, false, false); });
-    window.addEventListener("offline", () => { setCloudBadge("offline", "📴 انقطع الإنترنت — الحفظ المحلي مستمر"); });
-    pullFromCloud(true, false, false);
-    setInterval(() => {
-      if (document.visibilityState === "visible" && navigator.onLine) {
-        pullFromCloud(false, false, false);
-      }
-    }, 5000);
-
-    applyBrandUI();
+          applyBrandUI();
           if (currentUser) {
             const refreshedUser = state.users.find(u => u.id === currentUser.id && u.active !== false);
             if (refreshedUser) currentUser = refreshedUser;
@@ -3005,6 +2983,34 @@
     });
 
     applyBrandUI();
+    const cloudUrlInput = document.getElementById("cloudUrlInput");
+    if (cloudUrlInput) cloudUrlInput.value = getCloudUrl();
+    const btnCloudSync = document.getElementById("btnCloudSync");
+    if (btnCloudSync) btnCloudSync.addEventListener("click", () => { pullFromCloud(false, true, true); });
+    const btnSaveCloudUrl = document.getElementById("btnSaveCloudUrl");
+    if (btnSaveCloudUrl) btnSaveCloudUrl.addEventListener("click", async () => {
+      const val = (cloudUrlInput ? cloudUrlInput.value.trim() : "").replace(/\/+$/, "");
+      if (!val || !val.startsWith("https://")) { showToast("أدخل رابط Firebase صحيح يبدأ بـ https://"); return; }
+      try { localStorage.setItem(CLOUD_URL_KEY, val); } catch (e) {}
+      await pullFromCloud(true, false, true);
+    });
+    const btnForcePullCloud = document.getElementById("btnForcePullCloud");
+    if (btnForcePullCloud) btnForcePullCloud.addEventListener("click", () => { pullFromCloud(false, true, true); });
+    const btnForcePushCloud = document.getElementById("btnForcePushCloud");
+    if (btnForcePushCloud) btnForcePushCloud.addEventListener("click", () => {
+      state._updatedAt = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      pushToCloud(true);
+    });
+    window.addEventListener("online", () => { pullFromCloud(false, false, false); });
+    window.addEventListener("offline", () => { setCloudBadge("offline", "📴 انقطع الإنترنت — الحفظ المحلي مستمر"); });
+    pullFromCloud(true, false, false);
+    setInterval(() => {
+      if (document.visibilityState === "visible" && navigator.onLine) {
+        pullFromCloud(false, false, false);
+      }
+    }, 5000);
+
     try { if (localStorage.getItem(THEME_KEY) === "dark") applyTheme(true); } catch (e) {}
     // Auto-restore session if previously logged in
     try {
