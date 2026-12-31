@@ -62,7 +62,18 @@
     body.dark .field label, body.dark .card-title, body.dark .quick-btn strong, body.dark .perm-item, body.dark .login-card h1 {
       color: #f1f5f9;
     }
-    body.dark .perm-grid { background: #0b1220; }
+    body.dark .perm-presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .perm-preset-btn { padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2, #f1f5f9); color:var(--text); font-size:12px; font-weight:700; cursor:pointer; transition:all .15s; }
+    .perm-preset-btn:hover { border-color:var(--teal); background:rgba(13,148,136,0.1); }
+    .perm-matrix-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+    .perm-matrix-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    .perm-matrix-table th, .perm-matrix-table td { padding:8px 6px; text-align:center; border-bottom:1px solid var(--border); }
+    .perm-matrix-table th:first-child, .perm-matrix-table td:first-child { text-align:right; padding-right:10px; font-weight:700; }
+    .perm-matrix-table thead th { background:var(--surface-2, #f1f5f9); color:var(--navy); font-weight:800; }
+    .perm-matrix-table input[type="checkbox"] { width:18px; height:18px; accent-color:var(--teal); cursor:pointer; }
+    body.dark .perm-matrix-table thead th { background:rgba(255,255,255,0.06); color:#e2e8f0; }
+    body.dark .perm-preset-btn { background:rgba(255,255,255,0.06); color:#e2e8f0; }
+    .perm-grid { background: #0b1220; }
     body.dark .btn-outline { background: #16243d; color: #e2e8f0; border-color: #334155; }
     body.dark .bottom-nav button.active { background: rgba(13,148,136,0.18); }
     body.dark .demo-chip { background: #16243d; color: #e2e8f0; border-color: #334155; }
@@ -628,7 +639,7 @@
 
       <!-- ==================== 2. DAILY SALES ==================== -->
       <section id="view-sales" class="view">
-        <div class="card" id="cardSaleForm">
+        <div class="card" id="cardSaleForm" data-add-mod="sales">
           <h2 class="card-title">
             <span id="saleFormHeading">تسجيل عملية بيع جديدة</span>
             <span class="edit-badge">وضع التعديل</span>
@@ -811,7 +822,7 @@
 
         <!-- Sub 3.2: Customers List -->
         <div id="sub-customers-list" class="subview">
-          <div class="card" id="cardCustForm">
+          <div class="card" id="cardCustForm" data-add-mod="customers">
             <h2 class="card-title">
               <span id="custFormHeading">إضافة عميل / بقالة جديدة</span>
               <span class="edit-badge">وضع التعديل</span>
@@ -859,7 +870,7 @@
 
         <!-- Sub 3.3: Receipt / Manual Debt -->
         <div id="sub-customers-receipt" class="subview">
-          <div class="card" id="cardLedForm">
+          <div class="card" id="cardLedForm" data-add-mod="customers">
             <h2 class="card-title">
               <span id="ledFormHeading">تسجيل سند قبض (سداد) أو دين مباشر</span>
               <span class="edit-badge">وضع التعديل</span>
@@ -935,7 +946,7 @@
         </div>
 
         <div id="sub-warehouses-supply" class="subview">
-          <div class="card" id="cardStkForm">
+          <div class="card" id="cardStkForm" data-add-mod="warehouses">
             <h2 class="card-title">
               <span id="stkFormHeading">توريد كروت / رصيد افتتاحي / تحويل بين المخازن</span>
               <span class="edit-badge">وضع التعديل</span>
@@ -993,7 +1004,7 @@
         </div>
 
         <div id="sub-warehouses-free" class="subview">
-          <div class="card" id="cardFreeForm">
+          <div class="card" id="cardFreeForm" data-add-mod="warehouses">
             <h2 class="card-title">
               <span id="freeFormHeading">تسجيل كروت مجانية أو معطلة (تُخصم من المخزن)</span>
               <span class="edit-badge">وضع التعديل</span>
@@ -1049,7 +1060,7 @@
         <div id="sub-warehouses-settings" class="subview">
           <div class="card">
             <h2 class="card-title"><span>إدارة مخازن الكروت</span></h2>
-            <form id="formAddWh" class="form-grid cols-2" style="margin-bottom:12px;">
+            <form id="formAddWh" class="form-grid cols-2" style="margin-bottom:12px;" data-add-mod="warehouses">
               <div class="field">
                 <label for="newWhName">اسم المخزن أو الموظف</label>
                 <input type="text" id="newWhName" required placeholder="مثال: مخزن شارع تعز أو مخزن أحمد" />
@@ -1117,7 +1128,7 @@
             </div>
           </div>
 
-          <div class="card" id="cardTransferForm">
+          <div class="card" id="cardTransferForm" data-add-mod="cashboxes">
             <h2 class="card-title">
               <span id="trFormHeading">تحويل مبلغ من صندوق إلى صندوق</span>
               <span class="edit-badge">وضع التعديل</span>
@@ -1147,7 +1158,7 @@
 
           <div class="card">
             <h2 class="card-title"><span>إضافة صندوق موظف / محفظة جديدة</span></h2>
-            <form id="formAddCashbox" class="form-grid cols-2">
+            <form id="formAddCashbox" class="form-grid cols-2" data-add-mod="cashboxes">
               <div class="field"><label for="newCashName">اسم الصندوق أو الموظف</label><input type="text" id="newCashName" required placeholder="مثال: صندوق الموظف سالم" /></div>
               <div class="field" style="justify-content:flex-end;"><button type="submit" class="btn btn-teal">إضافة الصندوق</button></div>
             </form>
@@ -1156,7 +1167,7 @@
 
         <!-- Sub 5.2: Expenses -->
         <div id="sub-finance-expenses" class="subview">
-          <div class="card" id="cardExpForm">
+          <div class="card" id="cardExpForm" data-add-mod="expenses">
             <h2 class="card-title">
               <span id="expFormHeading">تسجيل مصروف تشغيلي</span>
               <span class="edit-badge">وضع التعديل</span>
@@ -1197,7 +1208,7 @@
 
         <!-- Sub 5.3: Assets -->
         <div id="sub-finance-assets" class="subview">
-          <div class="card" id="cardAstForm">
+          <div class="card" id="cardAstForm" data-add-mod="expenses">
             <h2 class="card-title">
               <span id="astFormHeading">شراء أصل جديد أو تسجيل إهلاك / تالف</span>
               <span class="edit-badge">وضع التعديل</span>
@@ -1245,7 +1256,7 @@
 
           <div class="card">
             <h2 class="card-title"><span>إضافة صنف جديد لدليل الأصول</span></h2>
-            <form id="formAddAssetItem" class="form-grid cols-3">
+            <form id="formAddAssetItem" class="form-grid cols-3" data-add-mod="expenses">
               <div class="field"><label for="newAstName">اسم الصنف</label><input type="text" id="newAstName" required placeholder="مثال: سكتورات أو بطارية ليثيوم" /></div>
               <div class="field"><label for="newAstUnit">الوحدة</label><input type="text" id="newAstUnit" value="حبة" placeholder="حبة / متر / علبة" /></div>
               <div class="field" style="justify-content:flex-end;"><button type="submit" class="btn btn-teal">إضافة للدليل</button></div>
@@ -1257,14 +1268,14 @@
         <div id="sub-finance-partners" class="subview">
           <div class="card">
             <h2 class="card-title"><span>أسماء الشركاء (تخصيص الأسماء)</span></h2>
-            <form id="formPartnerNames" class="form-grid cols-3">
+            <form id="formPartnerNames" class="form-grid cols-3" data-add-mod="partners">
               <div class="field"><label for="partner1NameInput">اسم الشريك الأول (50%)</label><input type="text" id="partner1NameInput" required /></div>
               <div class="field"><label for="partner2NameInput">اسم الشريك الثاني (50%)</label><input type="text" id="partner2NameInput" required /></div>
               <div class="field" style="justify-content:flex-end;"><button type="submit" class="btn btn-teal">حفظ أسماء الشركاء</button></div>
             </form>
           </div>
 
-          <div class="card" id="cardPrtForm">
+          <div class="card" id="cardPrtForm" data-add-mod="partners">
             <h2 class="card-title">
               <span id="prtFormHeading">حركة الشركاء (رأس مال أو مسحوبات شخصية)</span>
               <span class="edit-badge">وضع التعديل</span>
@@ -1332,7 +1343,7 @@
 
         <!-- Sub 5.6: Users & Permissions Manager -->
         <div id="sub-finance-users" class="subview">
-          <div class="card" id="cardUserForm">
+          <div class="card" id="cardUserForm" data-add-mod="users">
             <h2 class="card-title">
               <span id="userFormHeading">إضافة مستخدم جديد وتحديد صلاحياته</span>
               <span class="edit-badge">وضع التعديل</span>
@@ -1356,17 +1367,81 @@
               </div>
 
               <div class="field" style="grid-column: 1 / -1;">
-                <label>الصلاحيات المسموحة لهذا المستخدم:</label>
-                <div class="perm-grid">
-                  <label class="perm-item"><input type="checkbox" id="permDashboard" checked /> عرض الرئيسية والملخص العام</label>
-                  <label class="perm-item"><input type="checkbox" id="permSales" checked /> المبيعات اليومية</label>
-                  <label class="perm-item"><input type="checkbox" id="permCustomers" checked /> العملاء وسندات القبض وكشف الحساب</label>
-                  <label class="perm-item"><input type="checkbox" id="permWarehouses" /> المخازن والكروت والتوريد والأسعار</label>
-                  <label class="perm-item"><input type="checkbox" id="permCashboxes" /> الصناديق والجرد والتحويلات</label>
-                  <label class="perm-item"><input type="checkbox" id="permExpenses" /> المصاريف وأصول الشبكة والإهلاك</label>
-                  <label class="perm-item"><input type="checkbox" id="permPartners" /> الشركاء والتقرير الشهري والإقفال</label>
-                  <label class="perm-item"><input type="checkbox" id="permEditDelete" /> صلاحية التعديل والحذف للعمليات</label>
-                  <label class="perm-item"><input type="checkbox" id="permUsers" /> إدارة المستخدمين والصلاحيات والنسخ</label>
+                <label>مصفوفة الصلاحيات التفصيلية لكل جدول (عرض / إضافة / تعديل / حذف):</label>
+                <div class="perm-presets">
+                  <button type="button" class="perm-preset-btn" data-perm-preset="viewer">👁️ عرض فقط (بدون إضافة أو تعديل أو حذف)</button>
+                  <button type="button" class="perm-preset-btn" data-perm-preset="seller">🛒 بائع (إضافة مبيعات وعملاء فقط)</button>
+                  <button type="button" class="perm-preset-btn" data-perm-preset="partner">🤝 شريك (عرض وإضافة الكل بدون حذف)</button>
+                  <button type="button" class="perm-preset-btn" data-perm-preset="full">👑 صلاحية كاملة لكل الجداول</button>
+                </div>
+                <div class="perm-matrix-wrap">
+                  <table class="perm-matrix-table">
+                    <thead>
+                      <tr>
+                        <th>الجدول / القسم</th>
+                        <th>عرض</th>
+                        <th>إضافة</th>
+                        <th>تعديل</th>
+                        <th>حذف</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>الرئيسية والملخص العام</td>
+                        <td><input type="checkbox" data-pm-mod="dashboard" data-pm-act="view" checked /></td>
+                        <td>—</td><td>—</td><td>—</td>
+                      </tr>
+                      <tr>
+                        <td>المبيعات اليومية</td>
+                        <td><input type="checkbox" data-pm-mod="sales" data-pm-act="view" checked /></td>
+                        <td><input type="checkbox" data-pm-mod="sales" data-pm-act="add" checked /></td>
+                        <td><input type="checkbox" data-pm-mod="sales" data-pm-act="edit" /></td>
+                        <td><input type="checkbox" data-pm-mod="sales" data-pm-act="del" /></td>
+                      </tr>
+                      <tr>
+                        <td>العملاء وسندات القبض</td>
+                        <td><input type="checkbox" data-pm-mod="customers" data-pm-act="view" checked /></td>
+                        <td><input type="checkbox" data-pm-mod="customers" data-pm-act="add" checked /></td>
+                        <td><input type="checkbox" data-pm-mod="customers" data-pm-act="edit" /></td>
+                        <td><input type="checkbox" data-pm-mod="customers" data-pm-act="del" /></td>
+                      </tr>
+                      <tr>
+                        <td>المخازن والكروت والأسعار</td>
+                        <td><input type="checkbox" data-pm-mod="warehouses" data-pm-act="view" /></td>
+                        <td><input type="checkbox" data-pm-mod="warehouses" data-pm-act="add" /></td>
+                        <td><input type="checkbox" data-pm-mod="warehouses" data-pm-act="edit" /></td>
+                        <td><input type="checkbox" data-pm-mod="warehouses" data-pm-act="del" /></td>
+                      </tr>
+                      <tr>
+                        <td>الصناديق والجرد والتحويلات</td>
+                        <td><input type="checkbox" data-pm-mod="cashboxes" data-pm-act="view" /></td>
+                        <td><input type="checkbox" data-pm-mod="cashboxes" data-pm-act="add" /></td>
+                        <td><input type="checkbox" data-pm-mod="cashboxes" data-pm-act="edit" /></td>
+                        <td><input type="checkbox" data-pm-mod="cashboxes" data-pm-act="del" /></td>
+                      </tr>
+                      <tr>
+                        <td>المصاريف والأصول والإهلاك</td>
+                        <td><input type="checkbox" data-pm-mod="expenses" data-pm-act="view" /></td>
+                        <td><input type="checkbox" data-pm-mod="expenses" data-pm-act="add" /></td>
+                        <td><input type="checkbox" data-pm-mod="expenses" data-pm-act="edit" /></td>
+                        <td><input type="checkbox" data-pm-mod="expenses" data-pm-act="del" /></td>
+                      </tr>
+                      <tr>
+                        <td>الشركاء والتقارير والإقفال</td>
+                        <td><input type="checkbox" data-pm-mod="partners" data-pm-act="view" /></td>
+                        <td><input type="checkbox" data-pm-mod="partners" data-pm-act="add" /></td>
+                        <td><input type="checkbox" data-pm-mod="partners" data-pm-act="edit" /></td>
+                        <td><input type="checkbox" data-pm-mod="partners" data-pm-act="del" /></td>
+                      </tr>
+                      <tr>
+                        <td>إدارة المستخدمين والإعدادات</td>
+                        <td><input type="checkbox" data-pm-mod="users" data-pm-act="view" /></td>
+                        <td><input type="checkbox" data-pm-mod="users" data-pm-act="add" /></td>
+                        <td><input type="checkbox" data-pm-mod="users" data-pm-act="edit" /></td>
+                        <td><input type="checkbox" data-pm-mod="users" data-pm-act="del" /></td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
@@ -1794,25 +1869,99 @@
     try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch (e) {}
   }
 
+  const PERM_MODS = ["dashboard", "sales", "customers", "warehouses", "cashboxes", "expenses", "partners", "users"];
+
+  function userCan(user, mod, action) {
+    if (!user) return false;
+    if (user.isSystemAdmin) return true;
+    const p = user.perms || {};
+    const m = p.matrix && p.matrix[mod];
+    if (m) {
+      if (action === "view") return Boolean(m.view);
+      return Boolean(m.view && m[action]);
+    }
+    if (action === "view" || action === "add") return Boolean(p[mod]);
+    if (action === "edit" || action === "del") return Boolean(p[mod] && p.editDelete);
+    return false;
+  }
+
+  function can(mod, action) {
+    return userCan(currentUser, mod, action);
+  }
+
   function hasPerm(permKey) {
     if (!currentUser) return false;
     if (currentUser.isSystemAdmin) return true;
-    const p = currentUser.perms || {};
     if (permKey === "anyFinance") {
-      return Boolean(p.cashboxes || p.expenses || p.partners || p.users);
+      return Boolean(can("cashboxes","view") || can("expenses","view") || can("partners","view") || can("users","view"));
     }
-    return Boolean(p[permKey]);
+    if (permKey === "editDelete") {
+      return PERM_MODS.some(m => can(m, "edit") || can(m, "del"));
+    }
+    return can(permKey, "view");
+  }
+
+  function readMatrixFromForm() {
+    const matrix = {};
+    PERM_MODS.forEach(mod => {
+      const getChk = (act) => {
+        const el = document.querySelector(`[data-pm-mod="${mod}"][data-pm-act="${act}"]`);
+        return el ? el.checked : false;
+      };
+      const v = getChk("view");
+      matrix[mod] = {
+        view: v,
+        add: v && getChk("add"),
+        edit: v && getChk("edit"),
+        del: v && getChk("del")
+      };
+    });
+    return matrix;
+  }
+
+  function writeMatrixToForm(user) {
+    PERM_MODS.forEach(mod => {
+      ["view", "add", "edit", "del"].forEach(act => {
+        const el = document.querySelector(`[data-pm-mod="${mod}"][data-pm-act="${act}"]`);
+        if (el) el.checked = user ? userCan(user, mod, act) : false;
+      });
+    });
+  }
+
+  function applyPermPreset(preset) {
+    PERM_MODS.forEach(mod => {
+      const set = (act, val) => {
+        const el = document.querySelector(`[data-pm-mod="${mod}"][data-pm-act="${act}"]`);
+        if (el) el.checked = Boolean(val);
+      };
+      if (preset === "viewer") {
+        set("view", mod !== "users"); set("add", false); set("edit", false); set("del", false);
+      } else if (preset === "seller") {
+        const isSell = (mod === "sales" || mod === "customers");
+        set("view", isSell); set("add", isSell); set("edit", false); set("del", false);
+      } else if (preset === "partner") {
+        const isBiz = (mod !== "users");
+        set("view", isBiz); set("add", isBiz && mod !== "dashboard"); set("edit", false); set("del", false);
+      } else if (preset === "full") {
+        set("view", true); set("add", true); set("edit", true); set("del", true);
+      }
+    });
   }
 
   function applyPermissionsUI() {
     if (!currentUser) return;
     document.getElementById("headerUserName").textContent = currentUser.fullName;
     document.getElementById("headerUserRole").textContent = currentUser.role;
-    document.getElementById("btnTopReports").classList.toggle("hidden", !hasPerm("partners"));
-    document.getElementById("btnTopBackup").classList.toggle("hidden", !hasPerm("users"));
+    document.getElementById("btnTopReports").classList.toggle("hidden", !can("partners", "view"));
+    document.getElementById("btnTopBackup").classList.toggle("hidden", !can("users", "view"));
 
     document.querySelectorAll("[data-req-perm]").forEach(el => {
       el.classList.toggle("hidden", !hasPerm(el.dataset.reqPerm));
+    });
+    document.querySelectorAll("[data-add-mod]").forEach(el => {
+      const mod = el.dataset.addMod;
+      const isEditingThisCard = el.classList.contains("editing-mode");
+      el.classList.toggle("hidden", !can(mod, "add") && !isEditingThisCard);
     });
   }
 
@@ -1899,7 +2048,11 @@
 
   function setFormEditUI(key, cardId, headingId, submitBtnId, cancelBtnId, normalTitle, editTitle, normalBtn, editBtn) {
     const isEdit = Boolean(editIds[key]);
-    document.getElementById(cardId).classList.toggle("editing-mode", isEdit);
+    const cardEl = document.getElementById(cardId);
+    cardEl.classList.toggle("editing-mode", isEdit);
+    if (cardEl.dataset.addMod) {
+      cardEl.classList.toggle("hidden", !can(cardEl.dataset.addMod, "add") && !isEdit);
+    }
     document.getElementById(headingId).textContent = isEdit ? editTitle : normalTitle;
     document.getElementById(submitBtnId).textContent = isEdit ? editBtn : normalBtn;
     document.getElementById(cancelBtnId).style.display = isEdit ? "inline-flex" : "none";
@@ -1920,8 +2073,7 @@
     document.getElementById("usrRole").value = "";
     document.getElementById("usrUsername").value = "";
     document.getElementById("usrPassword").value = "";
-    ["permDashboard","permSales","permCustomers"].forEach(id => { document.getElementById(id).checked = true; });
-    ["permWarehouses","permCashboxes","permExpenses","permPartners","permEditDelete","permUsers"].forEach(id => { document.getElementById(id).checked = false; });
+    applyPermPreset("seller");
     setFormEditUI("usr","cardUserForm","userFormHeading","btnSubmitUser","btnCancelEditUser","إضافة مستخدم جديد وتحديد صلاحياته","تعديل المستخدم وصلاحياته","حفظ المستخدم وصلاحياته","حفظ التعديل");
   }
 
@@ -2062,9 +2214,13 @@
     document.getElementById("saleTotal").value = directAmtRaw !== "" ? Number(directAmtRaw) : qty * unit;
   }
 
-  function actionBtns(editAttr, delAttr, id) {
-    if (!hasPerm("editDelete")) return '<span style="color:var(--muted);font-size:11px;">للعرض فقط</span>';
-    return `<div class="act-group"><button type="button" class="btn btn-edit btn-sm" ${editAttr}="${esc(id)}">تعديل</button><button type="button" class="btn btn-danger btn-sm" ${delAttr}="${esc(id)}">حذف</button></div>`;
+  function actionBtns(editAttr, delAttr, id, mod) {
+    const canE = mod ? can(mod, "edit") : hasPerm("editDelete");
+    const canD = mod ? can(mod, "del") : hasPerm("editDelete");
+    if (!canE && !canD) return '<span style="color:var(--muted);font-size:11px;">للعرض فقط</span>';
+    const eBtn = canE ? `<button type="button" class="btn btn-edit btn-sm" ${editAttr}="${esc(id)}">تعديل</button>` : "";
+    const dBtn = canD ? `<button type="button" class="btn btn-danger btn-sm" ${delAttr}="${esc(id)}">حذف</button>` : "";
+    return `<div class="act-group">${eBtn}${dBtn}</div>`;
   }
 
   // ==================== RENDERING ====================
@@ -2154,7 +2310,7 @@
     }).join("");
     document.getElementById("dashChartBox").innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%;min-width:520px;height:175px;display:block;"><line x1="4" y1="${padT + chartH}" x2="${svgW - 4}" y2="${padT + chartH}" stroke="#cbd5e1" stroke-width="1"/>${bars}</svg>`;
 
-    const canEdit = hasPerm("editDelete");
+    const canEdit = can("cashboxes", "del");
     document.getElementById("cashboxesTableBody").innerHTML = state.cashboxes.map((c, idx) => {
       const openVal = Number(state.cashOpening[c]) || 0;
       const book = kpis.cashMap[c] || 0;
@@ -2203,7 +2359,7 @@
           <td>${esc(s.category)}<br><small style="color:var(--muted)">${esc(s.wh)}</small></td>
           <td class="num">${fmt(s.qty)}</td>
           <td class="num">${fmt(s.total)}</td>
-          <td>${actionBtns("data-edit-sale", "data-del-sale", s.id)}</td>
+          <td>${actionBtns("data-edit-sale", "data-del-sale", s.id, "sales")}</td>
         </tr>`;
     }).join("");
   }
@@ -2215,8 +2371,8 @@
       tbody.innerHTML = state.customers.map(c => {
         const sum = computeCustomerSummary(c);
         const cls = sum.balance > 0 ? "pill-red" : "pill-green";
-        const editDel = hasPerm("editDelete")
-          ? `<button type="button" class="btn btn-edit btn-sm" data-edit-cust="${esc(c.id)}">تعديل</button><button type="button" class="btn btn-danger btn-sm" data-del-cust="${esc(c.id)}">حذف</button>` : "";
+        const editDel = (can("customers","edit") ? `<button type="button" class="btn btn-edit btn-sm" data-edit-cust="${esc(c.id)}">تعديل</button>` : "")
+          + (can("customers","del") ? `<button type="button" class="btn btn-danger btn-sm" data-del-cust="${esc(c.id)}">حذف</button>` : "");
         return `
           <tr>
             <td><strong>${esc(c.name)}</strong></td>
@@ -2245,7 +2401,7 @@
             <td class="num">${fmt(l.amount)}</td>
             <td>${l.type === "receipt" ? esc(l.cashbox) : "—"}</td>
             <td>${esc(l.notes || "—")}</td>
-            <td>${actionBtns("data-edit-ledger", "data-del-ledger", l.id)}</td>
+            <td>${actionBtns("data-edit-ledger", "data-del-ledger", l.id, "customers")}</td>
           </tr>`;
       }).join("");
     }
@@ -2356,16 +2512,16 @@
 
     const smBody = document.getElementById("stockMovesBody");
     smBody.innerHTML = !state.stockMoves.length ? `<tr><td colspan="7" class="empty-msg">لا توجد حركات توريد أو تحويل بعد.</td></tr>`
-      : state.stockMoves.slice().reverse().map(m => `<tr><td>${esc(m.date)}</td><td>${m.action === "supply" ? '<span class="pill pill-green">توريد</span>' : '<span class="pill pill-indigo">تحويل</span>'}</td><td>${esc(m.category)}</td><td>${esc(m.action === "supply" ? m.toWh : `${m.fromWh} ← ${m.toWh}`)}</td><td class="num">${fmt(m.qty)}</td><td>${esc(m.notes || "—")}</td><td>${actionBtns("data-edit-stk", "data-del-stk", m.id)}</td></tr>`).join("");
+      : state.stockMoves.slice().reverse().map(m => `<tr><td>${esc(m.date)}</td><td>${m.action === "supply" ? '<span class="pill pill-green">توريد</span>' : '<span class="pill pill-indigo">تحويل</span>'}</td><td>${esc(m.category)}</td><td>${esc(m.action === "supply" ? m.toWh : `${m.fromWh} ← ${m.toWh}`)}</td><td class="num">${fmt(m.qty)}</td><td>${esc(m.notes || "—")}</td><td>${actionBtns("data-edit-stk", "data-del-stk", m.id, "warehouses")}</td></tr>`).join("");
 
     const fBody = document.getElementById("freeCardsBody");
     fBody.innerHTML = !state.freeCards.length ? `<tr><td colspan="8" class="empty-msg">لا توجد كروت مجانية أو معطلة مسجلة.</td></tr>`
       : state.freeCards.slice().reverse().map(f => {
         const estVal = (Number(f.qty) || 0) * (Number(getCategoryObj(f.category).direct) || 0);
-        return `<tr><td>${esc(f.date)}</td><td><span class="pill pill-amber">${esc(f.kind)}</span></td><td>${esc(f.wh)}</td><td>${esc(f.category)}</td><td class="num">${fmt(f.qty)}</td><td class="num">${fmt(estVal)}</td><td>${esc(f.notes || "—")}</td><td>${actionBtns("data-edit-free", "data-del-free", f.id)}</td></tr>`;
+        return `<tr><td>${esc(f.date)}</td><td><span class="pill pill-amber">${esc(f.kind)}</span></td><td>${esc(f.wh)}</td><td>${esc(f.category)}</td><td class="num">${fmt(f.qty)}</td><td class="num">${fmt(estVal)}</td><td>${esc(f.notes || "—")}</td><td>${actionBtns("data-edit-free", "data-del-free", f.id, "warehouses")}</td></tr>`;
       }).join("");
 
-    const canEdit = hasPerm("editDelete");
+    const canEdit = can("warehouses", "del");
     document.getElementById("warehousesManageBody").innerHTML = state.warehouses.map((w, idx) => `<tr><td><strong>${esc(w)}</strong></td><td>${(idx > 0 && canEdit) ? `<button type="button" class="btn btn-danger btn-sm" data-del-wh="${esc(w)}">حذف</button>` : '<span style="color:var(--muted);font-size:12px;">أساسي</span>'}</td></tr>`).join("");
 
     document.getElementById("pricesTableBody").innerHTML = state.categories.map((c, idx) => `<tr><td><strong>${esc(c.name)}</strong></td><td><input type="number" class="inline-num-input" data-price-w="${idx}" value="${c.wholesale}" /></td><td><input type="number" class="inline-num-input" data-price-d="${idx}" value="${c.direct}" /></td></tr>`).join("");
@@ -2374,11 +2530,11 @@
   function renderFinance(kpis) {
     const trBody = document.getElementById("transfersListBody");
     trBody.innerHTML = !state.transfers.length ? `<tr><td colspan="6" class="empty-msg">لا توجد تحويلات بعد.</td></tr>`
-      : state.transfers.slice().reverse().map(t => `<tr><td>${esc(t.date)}${t.by ? `<span class="by-tag">${esc(t.by)}</span>` : ""}</td><td>${esc(t.from)}</td><td>${esc(t.to)}</td><td class="num">${fmt(t.amount)}</td><td>${esc(t.notes || "—")}</td><td>${actionBtns("data-edit-tr", "data-del-tr", t.id)}</td></tr>`).join("");
+      : state.transfers.slice().reverse().map(t => `<tr><td>${esc(t.date)}${t.by ? `<span class="by-tag">${esc(t.by)}</span>` : ""}</td><td>${esc(t.from)}</td><td>${esc(t.to)}</td><td class="num">${fmt(t.amount)}</td><td>${esc(t.notes || "—")}</td><td>${actionBtns("data-edit-tr", "data-del-tr", t.id, "cashboxes")}</td></tr>`).join("");
 
     const eBody = document.getElementById("expensesListBody");
     eBody.innerHTML = !state.expenses.length ? `<tr><td colspan="6" class="empty-msg">لا توجد مصاريف بعد.</td></tr>`
-      : state.expenses.slice().reverse().map(e => `<tr><td>${esc(e.date)}${e.by ? `<span class="by-tag">${esc(e.by)}</span>` : ""}</td><td>${esc(e.category)}</td><td class="num">${fmt(e.amount)}</td><td>${esc(e.source)}</td><td>${esc(e.notes || "—")}</td><td>${actionBtns("data-edit-exp", "data-del-exp", e.id)}</td></tr>`).join("");
+      : state.expenses.slice().reverse().map(e => `<tr><td>${esc(e.date)}${e.by ? `<span class="by-tag">${esc(e.by)}</span>` : ""}</td><td>${esc(e.category)}</td><td class="num">${fmt(e.amount)}</td><td>${esc(e.source)}</td><td>${esc(e.notes || "—")}</td><td>${actionBtns("data-edit-exp", "data-del-exp", e.id, "expenses")}</td></tr>`).join("");
 
     document.getElementById("assetsInventoryBody").innerHTML = kpis.assetsInv.rows.map(r => `<tr><td><strong>${esc(r.item.name)}</strong></td><td>${esc(r.item.unit)}</td><td class="num">${fmt(r.boughtQty)}</td><td class="num" style="color:#be123c">${fmt(r.damagedQty)}</td><td class="num"><strong>${fmt(r.remaining)}</strong></td><td class="num">${fmt(r.avgCost)}</td><td class="num">${fmt(r.currentVal)}</td></tr>`).join("") + `<tr class="total-row"><td colspan="6">إجمالي قيمة أصول الشبكة الحالية</td><td class="num">${fmt(kpis.assetsInv.totalCurrentValue)}</td></tr>`;
 
@@ -2387,13 +2543,13 @@
       : state.assetMoves.slice().reverse().map(m => {
         const item = state.assetCatalog.find(i => i.id === m.itemId);
         const total = m.action === "buy" ? (Number(m.qty) || 0) * (Number(m.unitPrice) || 0) : 0;
-        return `<tr><td>${esc(m.date)}</td><td>${m.action === "buy" ? '<span class="pill pill-green">شراء</span>' : '<span class="pill pill-red">إهلاك</span>'}</td><td>${esc(item ? item.name : "—")}</td><td class="num">${fmt(m.qty)}</td><td class="num">${m.action === "buy" ? fmt(m.unitPrice) : "—"}</td><td class="num">${m.action === "buy" ? fmt(total) : "—"}</td><td>${m.action === "buy" ? esc(m.source) : "—"}</td><td>${actionBtns("data-edit-ast", "data-del-ast", m.id)}</td></tr>`;
+        return `<tr><td>${esc(m.date)}</td><td>${m.action === "buy" ? '<span class="pill pill-green">شراء</span>' : '<span class="pill pill-red">إهلاك</span>'}</td><td>${esc(item ? item.name : "—")}</td><td class="num">${fmt(m.qty)}</td><td class="num">${m.action === "buy" ? fmt(m.unitPrice) : "—"}</td><td class="num">${m.action === "buy" ? fmt(total) : "—"}</td><td>${m.action === "buy" ? esc(m.source) : "—"}</td><td>${actionBtns("data-edit-ast", "data-del-ast", m.id, "expenses")}</td></tr>`;
       }).join("");
 
     const p1Name = state.partnerNames.p1 || "الشريك الأول", p2Name = state.partnerNames.p2 || "الشريك الثاني";
     const pBody = document.getElementById("partnerTxBody");
     pBody.innerHTML = !state.partnerTx.length ? `<tr><td colspan="7" class="empty-msg">لا توجد حركات شركاء بعد.</td></tr>`
-      : state.partnerTx.slice().reverse().map(p => `<tr><td>${esc(p.date)}</td><td>${esc(p.who === "p1" ? p1Name : p2Name)}</td><td>${p.kind === "capital" ? '<span class="pill pill-green">رأس مال</span>' : '<span class="pill pill-amber">مسحوبات</span>'}</td><td class="num">${fmt(p.amount)}</td><td>${esc(p.cashbox)}</td><td>${esc(p.notes || "—")}</td><td>${actionBtns("data-edit-prt", "data-del-prt", p.id)}</td></tr>`).join("");
+      : state.partnerTx.slice().reverse().map(p => `<tr><td>${esc(p.date)}</td><td>${esc(p.who === "p1" ? p1Name : p2Name)}</td><td>${p.kind === "capital" ? '<span class="pill pill-green">رأس مال</span>' : '<span class="pill pill-amber">مسحوبات</span>'}</td><td class="num">${fmt(p.amount)}</td><td>${esc(p.cashbox)}</td><td>${esc(p.notes || "—")}</td><td>${actionBtns("data-edit-prt", "data-del-prt", p.id, "partners")}</td></tr>`).join("");
 
     renderMonthlyReport(kpis);
     renderUsers();
@@ -2428,21 +2584,43 @@
   }
 
   function renderUsers() {
-    const permLabels = { dashboard: "الرئيسية", sales: "مبيعات", customers: "عملاء", warehouses: "مخازن", cashboxes: "صناديق", expenses: "مصاريف/أصول", partners: "شركاء/تقارير", editDelete: "تعديل/حذف", users: "إدارة" };
+    const modNames = { dashboard: "الرئيسية", sales: "مبيعات", customers: "عملاء", warehouses: "مخازن", cashboxes: "صناديق", expenses: "مصاريف", partners: "شركاء", users: "إدارة" };
     document.getElementById("usersTableBody").innerHTML = state.users.map(u => {
-      const pList = u.isSystemAdmin
-        ? '<span class="pill pill-indigo">صلاحية كاملة</span>'
-        : Object.keys(permLabels).filter(k => u.perms && u.perms[k]).map(k => `<span class="pill pill-green" style="margin:1px;">${permLabels[k]}</span>`).join(" ") || "—";
+      let pList = '<span class="pill pill-indigo">صلاحية كاملة</span>';
+      if (!u.isSystemAdmin) {
+        const pills = [];
+        PERM_MODS.forEach(m => {
+          if (!userCan(u, m, "view")) return;
+          if (m === "dashboard") { pills.push(`<span class="pill pill-green" style="margin:1px;">الرئيسية</span>`); return; }
+          const a = userCan(u, m, "add"), e = userCan(u, m, "edit"), d = userCan(u, m, "del");
+          let tag = "عرض فقط", cls = "pill-amber";
+          if (a && e && d) { tag = "كامل"; cls = "pill-indigo"; }
+          else if (a || e || d) {
+            const parts = [];
+            if (a) parts.push("إضافة");
+            if (e) parts.push("تعديل");
+            if (d) parts.push("حذف");
+            tag = parts.join("+");
+            cls = "pill-green";
+          }
+          pills.push(`<span class="pill ${cls}" style="margin:1px;">${modNames[m]} (${tag})</span>`);
+        });
+        pList = pills.join(" ") || "—";
+      }
       const statusBadge = u.active !== false ? '<span class="pill pill-green">نشط</span>' : '<span class="pill pill-red">موقوف</span>';
-      const delBtn = u.isSystemAdmin ? "" : `<button type="button" class="btn btn-outline btn-sm" data-toggle-usr="${esc(u.id)}">${u.active !== false ? "إيقاف" : "تفعيل"}</button><button type="button" class="btn btn-danger btn-sm" data-del-usr="${esc(u.id)}">حذف</button>`;
+      const canE = can("users", "edit"), canD = can("users", "del");
+      const editBtn = canE ? `<button type="button" class="btn btn-edit btn-sm" data-edit-usr="${esc(u.id)}">تعديل</button>` : "";
+      const toggleBtn = (!u.isSystemAdmin && canE) ? `<button type="button" class="btn btn-outline btn-sm" data-toggle-usr="${esc(u.id)}">${u.active !== false ? "إيقاف" : "تفعيل"}</button>` : "";
+      const delBtn = (!u.isSystemAdmin && canD) ? `<button type="button" class="btn btn-danger btn-sm" data-del-usr="${esc(u.id)}">حذف</button>` : "";
+      const acts = (editBtn || toggleBtn || delBtn) ? `<div class="act-group">${editBtn}${toggleBtn}${delBtn}</div>` : '<span style="color:var(--muted);font-size:11px;">للعرض فقط</span>';
       return `
         <tr>
           <td><strong>${esc(u.fullName)}</strong></td>
           <td><code>${esc(u.username)}</code></td>
           <td>${esc(u.role)}</td>
           <td>${statusBadge}</td>
-          <td style="max-width:220px;">${pList}</td>
-          <td><div class="act-group"><button type="button" class="btn btn-edit btn-sm" data-edit-usr="${esc(u.id)}">تعديل</button>${delBtn}</div></td>
+          <td style="max-width:250px;">${pList}</td>
+          <td>${acts}</td>
         </tr>`;
     }).join("");
   }
@@ -2607,16 +2785,7 @@
         document.getElementById("usrRole").value = u.role;
         document.getElementById("usrUsername").value = u.username;
         document.getElementById("usrPassword").value = u.password;
-        const p = u.perms || {};
-        document.getElementById("permDashboard").checked = Boolean(p.dashboard || u.isSystemAdmin);
-        document.getElementById("permSales").checked = Boolean(p.sales || u.isSystemAdmin);
-        document.getElementById("permCustomers").checked = Boolean(p.customers || u.isSystemAdmin);
-        document.getElementById("permWarehouses").checked = Boolean(p.warehouses || u.isSystemAdmin);
-        document.getElementById("permCashboxes").checked = Boolean(p.cashboxes || u.isSystemAdmin);
-        document.getElementById("permExpenses").checked = Boolean(p.expenses || u.isSystemAdmin);
-        document.getElementById("permPartners").checked = Boolean(p.partners || u.isSystemAdmin);
-        document.getElementById("permEditDelete").checked = Boolean(p.editDelete || u.isSystemAdmin);
-        document.getElementById("permUsers").checked = Boolean(p.users || u.isSystemAdmin);
+        writeMatrixToForm(u);
         setFormEditUI("usr","cardUserForm","userFormHeading","btnSubmitUser","btnCancelEditUser","إضافة مستخدم جديد وتحديد صلاحياته","تعديل المستخدم وصلاحياته","حفظ المستخدم وصلاحياته","حفظ التعديل");
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
@@ -2639,7 +2808,7 @@
 
       // Edit handlers (guarded by editDelete)
       const editSale = e.target.closest("[data-edit-sale]");
-      if (editSale && hasPerm("editDelete")) {
+      if (editSale && can("sales", "edit")) {
         const s = state.sales.find(x => x.id === editSale.dataset.editSale); if (!s) return;
         editIds.sale = s.id; document.getElementById("saleDate").value = s.date; document.getElementById("saleType").value = s.type;
         document.getElementById("salePayment").value = s.payment; document.getElementById("saleWarehouse").value = s.wh;
@@ -2651,14 +2820,14 @@
         updateSalePricePreview(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
       }
       const editCust = e.target.closest("[data-edit-cust]");
-      if (editCust && hasPerm("editDelete")) {
+      if (editCust && can("customers", "edit")) {
         const c = state.customers.find(x => x.id === editCust.dataset.editCust); if (!c) return;
         editIds.cust = c.id; document.getElementById("custName").value = c.name; document.getElementById("custPhone").value = c.phone || ""; document.getElementById("custOpening").value = c.opening || 0;
         setFormEditUI("cust","cardCustForm","custFormHeading","btnSubmitCust","btnCancelEditCust","إضافة عميل / بقالة جديدة","تعديل بيانات العميل","إضافة العميل","حفظ التعديل");
         window.scrollTo({ top: 0, behavior: "smooth" }); return;
       }
       const editLed = e.target.closest("[data-edit-ledger]");
-      if (editLed && hasPerm("editDelete")) {
+      if (editLed && can("customers", "edit")) {
         const l = state.ledger.find(x => x.id === editLed.dataset.editLedger); if (!l) return;
         editIds.led = l.id; document.getElementById("ledDate").value = l.date; document.getElementById("ledCustomer").value = l.customerId;
         document.getElementById("ledType").value = l.type; document.getElementById("ledAmount").value = l.amount;
@@ -2667,7 +2836,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" }); return;
       }
       const editStk = e.target.closest("[data-edit-stk]");
-      if (editStk && hasPerm("editDelete")) {
+      if (editStk && can("warehouses", "edit")) {
         const m = state.stockMoves.find(x => x.id === editStk.dataset.editStk); if (!m) return;
         editIds.stk = m.id; document.getElementById("stkDate").value = m.date; document.getElementById("stkAction").value = m.action;
         document.getElementById("stkFromWrap").style.display = m.action === "transfer" ? "flex" : "none";
@@ -2677,7 +2846,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" }); return;
       }
       const editFree = e.target.closest("[data-edit-free]");
-      if (editFree && hasPerm("editDelete")) {
+      if (editFree && can("warehouses", "edit")) {
         const f = state.freeCards.find(x => x.id === editFree.dataset.editFree); if (!f) return;
         editIds.free = f.id; document.getElementById("freeDate").value = f.date; document.getElementById("freeKind").value = f.kind;
         document.getElementById("freeWh").value = f.wh; document.getElementById("freeCat").value = f.category;
@@ -2686,7 +2855,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" }); return;
       }
       const editTr = e.target.closest("[data-edit-tr]");
-      if (editTr && hasPerm("editDelete")) {
+      if (editTr && can("cashboxes", "edit")) {
         const t = state.transfers.find(x => x.id === editTr.dataset.editTr); if (!t) return;
         editIds.tr = t.id; document.getElementById("trDate").value = t.date; document.getElementById("trFrom").value = t.from;
         document.getElementById("trTo").value = t.to; document.getElementById("trAmount").value = t.amount; document.getElementById("trNotes").value = t.notes || "";
@@ -2694,7 +2863,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" }); return;
       }
       const editExp = e.target.closest("[data-edit-exp]");
-      if (editExp && hasPerm("editDelete")) {
+      if (editExp && can("expenses", "edit")) {
         const ex = state.expenses.find(x => x.id === editExp.dataset.editExp); if (!ex) return;
         editIds.exp = ex.id; document.getElementById("expDate").value = ex.date; document.getElementById("expCat").value = ex.category;
         document.getElementById("expAmount").value = ex.amount; document.getElementById("expSource").value = ex.source; document.getElementById("expNotes").value = ex.notes || "";
@@ -2702,7 +2871,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" }); return;
       }
       const editAst = e.target.closest("[data-edit-ast]");
-      if (editAst && hasPerm("editDelete")) {
+      if (editAst && can("expenses", "edit")) {
         const a = state.assetMoves.find(x => x.id === editAst.dataset.editAst); if (!a) return;
         editIds.ast = a.id; document.getElementById("astDate").value = a.date; document.getElementById("astAction").value = a.action;
         const isBuy = a.action === "buy"; document.getElementById("astPriceWrap").style.display = isBuy ? "flex" : "none"; document.getElementById("astSourceWrap").style.display = isBuy ? "flex" : "none";
@@ -2712,7 +2881,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" }); return;
       }
       const editPrt = e.target.closest("[data-edit-prt]");
-      if (editPrt && hasPerm("editDelete")) {
+      if (editPrt && can("partners", "edit")) {
         const p = state.partnerTx.find(x => x.id === editPrt.dataset.editPrt); if (!p) return;
         editIds.prt = p.id; document.getElementById("prtDate").value = p.date; document.getElementById("prtWho").value = p.who;
         document.getElementById("prtKind").value = p.kind; document.getElementById("prtAmount").value = p.amount;
@@ -2723,27 +2892,27 @@
 
       // Delete handlers
       const delSale = e.target.closest("[data-del-sale]");
-      if (delSale && hasPerm("editDelete")) { openConfirm("حذف عملية بيع", "سيتم تحديث الأرصدة والمخزن تلقائياً.", () => { state.sales = state.sales.filter(x => x.id !== delSale.dataset.delSale); if (editIds.sale === delSale.dataset.delSale) cancelEditSale(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delSale && can("sales", "del")) { openConfirm("حذف عملية بيع", "سيتم تحديث الأرصدة والمخزن تلقائياً.", () => { state.sales = state.sales.filter(x => x.id !== delSale.dataset.delSale); if (editIds.sale === delSale.dataset.delSale) cancelEditSale(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delCust = e.target.closest("[data-del-cust]");
-      if (delCust && hasPerm("editDelete")) { openConfirm("حذف عميل", "سيتم حذف العميل من الدليل.", () => { state.customers = state.customers.filter(x => x.id !== delCust.dataset.delCust); if (editIds.cust === delCust.dataset.delCust) cancelEditCust(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delCust && can("customers", "del")) { openConfirm("حذف عميل", "سيتم حذف العميل من الدليل.", () => { state.customers = state.customers.filter(x => x.id !== delCust.dataset.delCust); if (editIds.cust === delCust.dataset.delCust) cancelEditCust(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delLed = e.target.closest("[data-del-ledger]");
-      if (delLed && hasPerm("editDelete")) { openConfirm("حذف سند", "هل تريد حذف هذا السند؟", () => { state.ledger = state.ledger.filter(x => x.id !== delLed.dataset.delLedger); if (editIds.led === delLed.dataset.delLedger) cancelEditLed(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delLed && can("customers", "del")) { openConfirm("حذف سند", "هل تريد حذف هذا السند؟", () => { state.ledger = state.ledger.filter(x => x.id !== delLed.dataset.delLedger); if (editIds.led === delLed.dataset.delLedger) cancelEditLed(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delStk = e.target.closest("[data-del-stk]");
-      if (delStk && hasPerm("editDelete")) { openConfirm("حذف حركة مخزن", "هل تريد حذف حركة المخزن؟", () => { state.stockMoves = state.stockMoves.filter(x => x.id !== delStk.dataset.delStk); if (editIds.stk === delStk.dataset.delStk) cancelEditStk(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delStk && can("warehouses", "del")) { openConfirm("حذف حركة مخزن", "هل تريد حذف حركة المخزن؟", () => { state.stockMoves = state.stockMoves.filter(x => x.id !== delStk.dataset.delStk); if (editIds.stk === delStk.dataset.delStk) cancelEditStk(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delFree = e.target.closest("[data-del-free]");
-      if (delFree && hasPerm("editDelete")) { openConfirm("حذف سجل", "هل تريد حذف هذا السجل؟", () => { state.freeCards = state.freeCards.filter(x => x.id !== delFree.dataset.delFree); if (editIds.free === delFree.dataset.delFree) cancelEditFree(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delFree && can("warehouses", "del")) { openConfirm("حذف سجل", "هل تريد حذف هذا السجل؟", () => { state.freeCards = state.freeCards.filter(x => x.id !== delFree.dataset.delFree); if (editIds.free === delFree.dataset.delFree) cancelEditFree(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delWh = e.target.closest("[data-del-wh]");
-      if (delWh && hasPerm("editDelete")) { openConfirm("حذف مخزن", `حذف "${delWh.dataset.delWh}"؟`, () => { state.warehouses = state.warehouses.filter(w => w !== delWh.dataset.delWh); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delWh && can("warehouses", "del")) { openConfirm("حذف مخزن", `حذف "${delWh.dataset.delWh}"؟`, () => { state.warehouses = state.warehouses.filter(w => w !== delWh.dataset.delWh); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delCash = e.target.closest("[data-del-cashbox]");
-      if (delCash && hasPerm("editDelete")) { openConfirm("حذف صندوق", `حذف "${delCash.dataset.delCashbox}"؟`, () => { state.cashboxes = state.cashboxes.filter(c => c !== delCash.dataset.delCashbox); delete state.cashOpening[delCash.dataset.delCashbox]; delete state.cashActual[delCash.dataset.delCashbox]; saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delCash && can("cashboxes", "del")) { openConfirm("حذف صندوق", `حذف "${delCash.dataset.delCashbox}"؟`, () => { state.cashboxes = state.cashboxes.filter(c => c !== delCash.dataset.delCashbox); delete state.cashOpening[delCash.dataset.delCashbox]; delete state.cashActual[delCash.dataset.delCashbox]; saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delTr = e.target.closest("[data-del-tr]");
-      if (delTr && hasPerm("editDelete")) { openConfirm("حذف تحويل", "هل تريد حذف التحويل؟", () => { state.transfers = state.transfers.filter(x => x.id !== delTr.dataset.delTr); if (editIds.tr === delTr.dataset.delTr) cancelEditTr(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delTr && can("cashboxes", "del")) { openConfirm("حذف تحويل", "هل تريد حذف التحويل؟", () => { state.transfers = state.transfers.filter(x => x.id !== delTr.dataset.delTr); if (editIds.tr === delTr.dataset.delTr) cancelEditTr(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delExp = e.target.closest("[data-del-exp]");
-      if (delExp && hasPerm("editDelete")) { openConfirm("حذف مصروف", "هل تريد حذف المصروف؟", () => { state.expenses = state.expenses.filter(x => x.id !== delExp.dataset.delExp); if (editIds.exp === delExp.dataset.delExp) cancelEditExp(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delExp && can("expenses", "del")) { openConfirm("حذف مصروف", "هل تريد حذف المصروف؟", () => { state.expenses = state.expenses.filter(x => x.id !== delExp.dataset.delExp); if (editIds.exp === delExp.dataset.delExp) cancelEditExp(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delAst = e.target.closest("[data-del-ast]");
-      if (delAst && hasPerm("editDelete")) { openConfirm("حذف حركة أصل", "هل تريد حذف الحركة؟", () => { state.assetMoves = state.assetMoves.filter(x => x.id !== delAst.dataset.delAst); if (editIds.ast === delAst.dataset.delAst) cancelEditAst(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delAst && can("expenses", "del")) { openConfirm("حذف حركة أصل", "هل تريد حذف الحركة؟", () => { state.assetMoves = state.assetMoves.filter(x => x.id !== delAst.dataset.delAst); if (editIds.ast === delAst.dataset.delAst) cancelEditAst(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
       const delPrt = e.target.closest("[data-del-prt]");
-      if (delPrt && hasPerm("editDelete")) { openConfirm("حذف حركة شريك", "هل تريد حذف الحركة؟", () => { state.partnerTx = state.partnerTx.filter(x => x.id !== delPrt.dataset.delPrt); if (editIds.prt === delPrt.dataset.delPrt) cancelEditPrt(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
+      if (delPrt && can("partners", "del")) { openConfirm("حذف حركة شريك", "هل تريد حذف الحركة؟", () => { state.partnerTx = state.partnerTx.filter(x => x.id !== delPrt.dataset.delPrt); if (editIds.prt === delPrt.dataset.delPrt) cancelEditPrt(); saveState(); renderAll(); showToast("تم الحذف"); }); return; }
     });
 
     // Cancel edit buttons
@@ -2788,17 +2957,21 @@
         password: document.getElementById("usrPassword").value,
         active: existing ? existing.active !== false : true,
         isSystemAdmin: existing ? Boolean(existing.isSystemAdmin) : false,
-        perms: {
-          dashboard: document.getElementById("permDashboard").checked,
-          sales: document.getElementById("permSales").checked,
-          customers: document.getElementById("permCustomers").checked,
-          warehouses: document.getElementById("permWarehouses").checked,
-          cashboxes: document.getElementById("permCashboxes").checked,
-          expenses: document.getElementById("permExpenses").checked,
-          partners: document.getElementById("permPartners").checked,
-          editDelete: document.getElementById("permEditDelete").checked,
-          users: document.getElementById("permUsers").checked
-        }
+        perms: (() => {
+          const matrix = readMatrixFromForm();
+          return {
+            dashboard: matrix.dashboard.view,
+            sales: matrix.sales.view,
+            customers: matrix.customers.view,
+            warehouses: matrix.warehouses.view,
+            cashboxes: matrix.cashboxes.view,
+            expenses: matrix.expenses.view,
+            partners: matrix.partners.view,
+            users: matrix.users.view,
+            editDelete: PERM_MODS.some(m => matrix[m].edit || matrix[m].del),
+            matrix
+          };
+        })()
       };
       if (editIds.usr) {
         const idx = state.users.findIndex(u => u.id === editIds.usr);
@@ -2983,7 +3156,24 @@
     });
 
     applyBrandUI();
-    const cloudUrlInput = document.getElementById("cloudUrlInput");
+    document.querySelectorAll("[data-perm-preset]").forEach(btn => {
+      btn.addEventListener("click", () => { applyPermPreset(btn.dataset.permPreset); });
+    });
+    document.querySelectorAll("[data-pm-mod]").forEach(chk => {
+      chk.addEventListener("change", () => {
+        const mod = chk.dataset.pmMod, act = chk.dataset.pmAct;
+        if (act === "view" && !chk.checked) {
+          ["add", "edit", "del"].forEach(a => {
+            const sub = document.querySelector(`[data-pm-mod="${mod}"][data-pm-act="${a}"]`);
+            if (sub) sub.checked = false;
+          });
+        } else if (act !== "view" && chk.checked) {
+          const v = document.querySelector(`[data-pm-mod="${mod}"][data-pm-act="view"]`);
+          if (v) v.checked = true;
+        }
+      });
+    });
+        const cloudUrlInput = document.getElementById("cloudUrlInput");
     if (cloudUrlInput) cloudUrlInput.value = getCloudUrl();
     const btnCloudSync = document.getElementById("btnCloudSync");
     if (btnCloudSync) btnCloudSync.addEventListener("click", () => { pullFromCloud(false, true, true); });
