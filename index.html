@@ -124,6 +124,12 @@
     .login-card .login-sub {
       margin: 4px 0 20px 0; text-align: center; font-size: 13px; color: var(--muted);
     }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { width: 100%; padding-left: 42px; }
+    .pass-toggle { position: absolute; left: 8px; background: none; border: none; cursor: pointer; font-size: 16px; color: var(--muted); padding: 4px 6px; }
+    .login-sec-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); text-align: center; font-weight: 600; }
+    .sec-warn-banner { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; display: none; }
+    body.dark .sec-warn-banner { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
     .login-error {
       background: var(--rose-soft); color: #be123c; border: 1px solid #fecdd3;
       border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700;
@@ -469,23 +475,19 @@
       <form id="formLogin" class="form-grid">
         <div class="field">
           <label for="loginUser">اسم المستخدم</label>
-          <input type="text" id="loginUser" required autocomplete="username" placeholder="مثال: admin" />
+          <input type="text" id="loginUser" required autocomplete="username" placeholder="أدخل اسم المستخدم" />
         </div>
         <div class="field">
           <label for="loginPass">كلمة المرور</label>
-          <input type="password" id="loginPass" required autocomplete="current-password" placeholder="••••" />
+          <div class="pass-wrap">
+            <input type="password" id="loginPass" required autocomplete="current-password" placeholder="أدخل كلمة المرور" />
+            <button type="button" class="pass-toggle" id="btnTogglePass" aria-label="إظهار أو إخفاء كلمة المرور">👁️</button>
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary" style="margin-top:4px;">دخول للنظام</button>
+        <button type="submit" class="btn btn-primary" id="btnLoginSubmit" style="margin-top:4px;">🔒 دخول آمن للنظام</button>
       </form>
 
-      <div class="demo-accounts">
-        <p>حسابات جاهزة للتجربة السريعة (كلمة المرور الافتراضية: 1234 — عدّلها من الصلاحيات):</p>
-        <div class="demo-chips">
-          <button type="button" class="demo-chip" data-quick-login="admin">المدير العام (admin)</button>
-          <button type="button" class="demo-chip" data-quick-login="partner">الشريك (partner)</button>
-          <button type="button" class="demo-chip" data-quick-login="seller">موظف مبيعات (seller)</button>
-        </div>
-      </div>
+      <div class="login-sec-note">🔒 نظام محمي — الدخول مقتصر على المستخدمين المصرّح لهم فقط</div>
     </div>
   </div>
 
@@ -531,6 +533,7 @@
 
       <!-- ==================== 1. DASHBOARD ==================== -->
       <section id="view-dashboard" class="view active">
+        <div id="adminSecWarn" class="sec-warn-banner">⚠️ تنبيه أمني (للمدير فقط): حساب المدير ما زال يستخدم كلمة المرور الافتراضية! يُرجى تغييرها فوراً من <strong>المالية والإدارة ← 🔐 الصلاحيات والرقابة</strong> وتغيير/حذف أي حسابات تجريبية غير مستخدمة.</div>
         <div class="hero-banner">
           <div class="hero-top">
             <div>
@@ -1951,6 +1954,8 @@
   function applyPermissionsUI() {
     if (!currentUser) return;
     document.getElementById("headerUserName").textContent = currentUser.fullName;
+    const secWarn = document.getElementById("adminSecWarn");
+    if (secWarn) secWarn.style.display = (currentUser.isSystemAdmin && currentUser.password === "1234") ? "block" : "none";
     document.getElementById("headerUserRole").textContent = currentUser.role;
     document.getElementById("btnTopReports").classList.toggle("hidden", !can("partners", "view"));
     document.getElementById("btnTopBackup").classList.toggle("hidden", !can("users", "view"));
@@ -1990,6 +1995,7 @@
     try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
     document.getElementById("appShell").classList.add("hidden");
     document.getElementById("loginScreen").classList.remove("hidden");
+    const lp = document.getElementById("loginPass"); if (lp) { lp.value = ""; lp.type = "password"; }
     document.getElementById("loginUser").value = "";
     document.getElementById("loginPass").value = "";
   }
@@ -2694,14 +2700,66 @@
     });
 
     // Login Form & Quick Demo Chips
-    document.getElementById("formLogin").addEventListener("submit", (e) => {
+    const btnTogglePass = document.getElementById("btnTogglePass");
+    if (btnTogglePass) {
+      btnTogglePass.addEventListener("click", () => {
+        const inp = document.getElementById("loginPass");
+        const show = inp.type === "password";
+        inp.type = show ? "text" : "password";
+        btnTogglePass.textContent = show ? "🙈" : "👁️";
+      });
+    }
+
+    const LOCK_KEY = "wifi_erp_login_lock_v1";
+    let loginFails = 0;
+    document.getElementById("formLogin").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const errEl = document.getElementById("loginError");
+      const btnSub = document.getElementById("btnLoginSubmit");
+      let lockUntil = 0;
+      try { lockUntil = Number(localStorage.getItem(LOCK_KEY) || 0); } catch (ex) {}
+      if (Date.now() < lockUntil) {
+        const sec = Math.ceil((lockUntil - Date.now()) / 1000);
+        errEl.textContent = `🔒 تم قفل تسجيل الدخول مؤقتاً للحماية — حاول بعد ${sec} ثانية`;
+        errEl.style.display = "block";
+        return;
+      }
+
       const uname = document.getElementById("loginUser").value.trim().toLowerCase();
       const pass = document.getElementById("loginPass").value;
-      const found = state.users.find(u => u.username.toLowerCase() === uname && u.password === pass);
-      const errEl = document.getElementById("loginError");
-      if (!found) { errEl.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة"; errEl.style.display = "block"; return; }
-      if (found.active === false) { errEl.textContent = "هذا الحساب موقوف حالياً من قبل المدير"; errEl.style.display = "block"; return; }
+      let found = state.users.find(u => u.username.toLowerCase() === uname && u.password === pass);
+
+      // If not found locally, refresh latest users from cloud once before rejecting
+      if (!found && navigator.onLine) {
+        if (btnSub) { btnSub.disabled = true; btnSub.textContent = "جاري التحقق الآمن..."; }
+        await pullFromCloud(true, true, false);
+        if (btnSub) { btnSub.disabled = false; btnSub.textContent = "🔒 دخول آمن للنظام"; }
+        found = state.users.find(u => u.username.toLowerCase() === uname && u.password === pass);
+      }
+
+      if (!found) {
+        loginFails++;
+        if (loginFails >= 5) {
+          const until = Date.now() + 60000;
+          try { localStorage.setItem(LOCK_KEY, String(until)); } catch (ex) {}
+          loginFails = 0;
+          logAudit("تنبيه أمني", `تم قفل الدخول 60 ثانية بعد 5 محاولات خاطئة لاسم: ${uname}`);
+          saveState();
+          errEl.textContent = "🔒 تم قفل تسجيل الدخول لمدة 60 ثانية بعد 5 محاولات خاطئة";
+        } else {
+          errEl.textContent = `اسم المستخدم أو كلمة المرور غير صحيحة (محاولة ${loginFails} من 5)`;
+        }
+        errEl.style.display = "block";
+        return;
+      }
+      if (found.active === false) {
+        errEl.textContent = "هذا الحساب موقوف حالياً من قبل المدير";
+        errEl.style.display = "block";
+        return;
+      }
+      loginFails = 0;
+      try { localStorage.removeItem(LOCK_KEY); } catch (ex) {}
+      document.getElementById("loginPass").value = "";
       loginSuccess(found);
     });
 
@@ -2734,16 +2792,7 @@
     });
 
     document.addEventListener("click", (e) => {
-      const qLogin = e.target.closest("[data-quick-login]");
-      if (qLogin) {
-        const target = state.users.find(u => u.username === qLogin.dataset.quickLogin);
-        if (target) {
-          document.getElementById("loginUser").value = target.username;
-          document.getElementById("loginPass").value = target.password;
-          loginSuccess(target);
-        }
-        return;
-      }
+      
 
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) { switchView(navBtn.dataset.nav); return; }
